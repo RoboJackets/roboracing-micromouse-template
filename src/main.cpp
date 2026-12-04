@@ -1,3 +1,4 @@
+/*
 #include <Arduino.h>
 
 #include "StateMachine.h"
@@ -110,7 +111,7 @@ void setup() {
   gyro.initializeGyro();
   */
 
-  Serial.begin(9600);
+  //Serial.begin(9600);
 
   /* IR STUFF
   pinMode(emitterPin, OUTPUT);
@@ -118,7 +119,7 @@ void setup() {
   */
 
   // H Bridge
-  pinMode(_in1, OUTPUT);
+  /*pinMode(_in1, OUTPUT);
   pinMode(_in2, OUTPUT);
   pinMode(_stby, OUTPUT);
   pinMode(_out1, INPUT);
@@ -138,7 +139,7 @@ void loop() {
   Serial.println("");
   */
 
-  delay(100);
+  //delay(100);
 
   /* IR sensor code
   digitalWrite(emitterPin, HIGH)
@@ -159,4 +160,4 @@ void loop() {
     Serial.printf("Yaw: %.02f", gyro.ypr[2]);
   }
   */
-}
+//}
