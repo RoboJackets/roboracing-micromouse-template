@@ -2,13 +2,14 @@
 #include "DRV8833.h"
 #include <cmath>
 
-DRV8833Motor::DRV8833Motor(uint8_t in1Pin, uint8_t in2Pin,
-                           uint8_t stbyPin)
-    : _in1(in1Pin), _in2(in2Pin), _stby(stbyPin) {
-    begin();
-}
+DRV8833Motor::DRV8833Motor(int in1Pin, int in2Pin, int stbyPin)
+    : _in1(in1Pin), _in2(in2Pin), _stby(stbyPin) {}
 
 void DRV8833Motor::begin() {
+    if (_in1 < 0 || _in2 < 0 || _stby < 0) {
+        return;
+    }
+
     pinMode(_in1, OUTPUT);
     pinMode(_in2, OUTPUT);
     pinMode(_stby, OUTPUT);
@@ -20,10 +21,17 @@ void DRV8833Motor::begin() {
 }
 
 void DRV8833Motor::setStandbyHigh_() {
+    if (_stby < 0) {
+        return;
+    }
     digitalWrite(_stby, HIGH);
 }
 
 void DRV8833Motor::drive(int speed) {
+    if (_in1 < 0 || _in2 < 0 || _stby < 0) {
+        return;
+    }
+
     setStandbyHigh_();
 
     speed = constrain(speed, -255, 255);
@@ -46,6 +54,10 @@ void DRV8833Motor::drive(int speed, uint32_t durationMs) {
 }
 
 void DRV8833Motor::brake() {
+    if (_in1 < 0 || _in2 < 0 || _stby < 0) {
+        return;
+    }
+
     setStandbyHigh_();
     analogWrite(_in1, 255);
     analogWrite(_in2, 255);

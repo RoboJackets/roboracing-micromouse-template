@@ -5,6 +5,11 @@
 void Robot::init() {
   io.init();
   lastNow = io.now();
+  if (!maze.load()) {
+    maze.reset();
+  }
+  pose = Pose{};
+  yawZero = io.gyroYaw();
 }
 
 void Robot::update() {

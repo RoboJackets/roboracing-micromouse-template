@@ -4,8 +4,8 @@
 #include <limits>
 
 struct IRSensor {
-  uint8_t EMIT;
-  uint8_t RECV;
+  int EMIT;
+  int RECV;
 
   double a;
   double b;

@@ -1,34 +1,48 @@
 #pragma once
 #include <cstdint>
 
-#define UNINITIALIZED -1
+constexpr int UNINITIALIZED = -1;
 
-constexpr uint8_t EMIT_1 = UNINITIALIZED;
-constexpr uint8_t EMIT_2 = UNINITIALIZED;
-constexpr uint8_t EMIT_3 = UNINITIALIZED;
-constexpr uint8_t EMIT_4 = UNINITIALIZED;
+// IR order: 0 front left, 1 front right, 2 back left, 3 back right.
+constexpr int EMIT_1 = UNINITIALIZED;
+constexpr int EMIT_2 = UNINITIALIZED;
+constexpr int EMIT_3 = UNINITIALIZED;
+constexpr int EMIT_4 = UNINITIALIZED;
 
-constexpr uint8_t RECV_1 = UNINITIALIZED;
-constexpr uint8_t RECV_2 = UNINITIALIZED;
-constexpr uint8_t RECV_3 = UNINITIALIZED;
-constexpr uint8_t RECV_4 = UNINITIALIZED;
+constexpr int RECV_1 = UNINITIALIZED;
+constexpr int RECV_2 = UNINITIALIZED;
+constexpr int RECV_3 = UNINITIALIZED;
+constexpr int RECV_4 = UNINITIALIZED;
 
-constexpr uint8_t AIN1 = UNINITIALIZED;
-constexpr uint8_t AIN2 = UNINITIALIZED;
+constexpr int AIN1 = UNINITIALIZED;
+constexpr int AIN2 = UNINITIALIZED;
 
-constexpr uint8_t BIN1 = UNINITIALIZED;
-constexpr uint8_t BIN2 = UNINITIALIZED;
+constexpr int BIN1 = UNINITIALIZED;
+constexpr int BIN2 = UNINITIALIZED;
 
-constexpr uint8_t STBY = UNINITIALIZED;
+constexpr int STBY = UNINITIALIZED;
 
-constexpr uint8_t ACODER_a = UNINITIALIZED;
-constexpr uint8_t ACODER_b = UNINITIALIZED;
+constexpr int ACODER_a = UNINITIALIZED;
+constexpr int ACODER_b = UNINITIALIZED;
 
-constexpr uint8_t BCODER_a = UNINITIALIZED;
-constexpr uint8_t BCODER_b = UNINITIALIZED;
+constexpr int BCODER_a = UNINITIALIZED;
+constexpr int BCODER_b = UNINITIALIZED;
 
-constexpr uint8_t B_FRONT = UNINITIALIZED;
-constexpr uint8_t B_BACK = UNINITIALIZED;
-constexpr uint8_t BUZZER_PIN = UNINITIALIZED;
+constexpr int B_FRONT = UNINITIALIZED;
+constexpr int B_BACK = UNINITIALIZED;
+constexpr int BUZZER_PIN = UNINITIALIZED;
 
 #define GYRO_INT_1 A5
+
+// Fill these in for the built robot. Zero leaves distance and IR uncalibrated.
+constexpr double WHEEL_DIAMETER_M = 0.0;
+constexpr double ENCODER_COUNTS_PER_REV = 0.0;
+constexpr double IR_A = 0.0;
+constexpr double IR_B = 0.0;
+
+// true: INPUT_PULLUP, pressed reads LOW.
+constexpr bool BUTTON_ACTIVE_LOW = true;
+
+inline bool pinReady(int pin) {
+  return pin >= 0;
+}

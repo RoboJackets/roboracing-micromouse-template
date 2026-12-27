@@ -17,4 +17,7 @@ struct MouseIO {
 
   virtual bool buttonPressed() = 0;
   virtual double now() = 0;
+
+  // Short status beep. pattern selects the cue. Unset hardware ignores it.
+  virtual void cue(int pattern) { (void)pattern; }
 };

@@ -3,7 +3,7 @@
 
 class DRV8833Motor {
 public:
-    DRV8833Motor(uint8_t in1Pin, uint8_t in2Pin, uint8_t stbyPin);
+    DRV8833Motor(int in1Pin, int in2Pin, int stbyPin);
 
     void begin();
     void drive(int speed);
@@ -11,9 +11,9 @@ public:
     void brake();
 
 private:
-    uint8_t _in1;
-    uint8_t _in2;
-    uint8_t _stby;
+    int _in1;
+    int _in2;
+    int _stby;
 
     void setStandbyHigh_();
 };
